@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us - Luxury Skincare</title>
+  </head>
+  <link rel="stylesheet" href="style.css" />
+
+  <link rel="stylesheet" href="index.css" />
+
+  <body>
+    <nav>
+      <div class="nav-wrap">
+        <div class="logo">LUMIÈRE</div>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="index.html">Products</a>
+          <a href="collection.html">Collections</a>
+
+          <a href="contact.html">Contact</a>
+        </div>
+        <button class="cta" onclick="openCart()">
+          Cart (<span id="cart-count">0</span>)
+        </button>
+      </div>
+    </nav>
+
+    <section class="contact-hero">
+      <h1>Get In Touch</h1>
+      <p>
+        We’re here to help you choose the perfect skincare for your glowing
+        beauty.
+      </p>
+    </section>
+
+    <div class="contact-container">
+      <!-- LEFT IMAGE -->
+      <div class="contact-image"></div>
+
+      <!-- RIGHT FORM -->
+
+      <form class="contact-form" onsubmit="return validateForm()">
+        <h3>Send Us a Message</h3>
+
+        <input id="name" type="text" placeholder="Your Name" required />
+        <input id="email" type="email" placeholder="Your Email" required />
+        <input id="subject" type="text" placeholder="Subject (Optional)" />
+        <textarea
+          id="message"
+          placeholder="Write your message..."
+          required
+        ></textarea>
+
+        <p id="error" style="color: red; margin: 5px 0; display: none">
+          Please fill all required fields!
+        </p>
+
+        <button class="contact-btn" type="submit">Send Message</button>
+      </form>
+    </div>
+
+    <script>
+      function validateForm() {
+        let name = document.getElementById("name").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let message = document.getElementById("message").value.trim();
+        let error = document.getElementById("error");
+
+        if (name === "" || email === "" || message === "") {
+          error.style.display = "block"; // Show error
+          return false; // Stop redirect
+        }
+
+        // If everything is filled → redirect
+        window.location.href = "thankyou.html";
+        return false;
+      }
+    </script>
+  </body>
+</html>

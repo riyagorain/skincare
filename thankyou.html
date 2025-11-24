@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Thank You</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: #f5f3ef;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+      }
+
+      .box {
+        background: #ffffff;
+        padding: 50px 60px;
+        border-radius: 25px;
+        box-shadow: 0 10px 32px rgba(0, 0, 0, 0.18);
+        animation: fadeIn 0.7s ease-in-out;
+      }
+
+      h1 {
+        color: #c7a17a;
+        font-size: 40px;
+        margin-bottom: 10px;
+      }
+
+      p {
+        font-size: 18px;
+        color: #333;
+        margin-bottom: 20px;
+      }
+
+      a {
+        color: #c7a17a;
+        font-weight: 600;
+        text-decoration: none;
+        font-size: 18px;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .credit-badge {
+        display: inline-flex;
+        gap: 12px;
+        align-items: center;
+        background: linear-gradient(180deg, #fff, #fbf9f6);
+        padding: 8px 14px;
+        border-radius: 14px;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+        font-size: 13px;
+        margin-top: 12px;
+      }
+      .credit-badge .label {
+        color: #8b7b6a;
+        letter-spacing: 0.6px;
+      }
+      .credit-badge .handle {
+        color: #c7a17a;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="box">
+      <h1>Thank You!</h1>
+      <p>Your message has been sent successfully.</p>
+      <a href="index.html">Go Back</a>
+
+      <div class="credit-badge" aria-hidden="true">
+        <span class="label">Created by</span>
+        <a
+          class="handle"
+          href="https://instagram.com/codewithriya_01"
+          target="_blank"
+          rel="noopener"
+          >@riyagorain</a
+        >
+      </div>
+    </div>
+  </body>
+</html>

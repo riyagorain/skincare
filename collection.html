@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luxury Skincare Product Slider</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="index.css" />
+
+    <style>
+      :root {
+        --bg: #f5f3ef;
+        --text: #222;
+        --gold: #c7a17a;
+        --white: #fff;
+        --radius: 20px;
+        --shadow: 0 8px 26px rgba(0, 0, 0, 0.1);
+      }
+
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      /* MAIN LAYOUT */
+      .product-page {
+        max-width: 1150px;
+        margin: auto;
+        padding: 50px 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+
+      /* PRODUCT IMAGE (SMALL) */
+      .product-img {
+        width: 70%;
+        max-width: 350px;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        transition: 0.45s ease;
+        margin: auto;
+        display: block;
+      }
+
+      .product-img:hover {
+        transform: scale(1.05);
+      }
+
+      /* TEXT */
+      .product-info h1 {
+        font-size: 40px;
+        font-weight: 600;
+      }
+
+      .product-info p {
+        font-size: 17px;
+        line-height: 1.6;
+        color: #555;
+      }
+
+      .price {
+        margin-top: 15px;
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--gold);
+      }
+
+      /* BUTTONS */
+      .add-to-cart {
+        margin-top: 25px;
+        padding: 14px 30px;
+        background: var(--gold);
+        color: white;
+        border: none;
+        border-radius: var(--radius);
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s ease;
+      }
+
+      .add-to-cart:hover {
+        background: #b89063;
+        transform: translateY(-3px);
+      }
+
+      .nav-buttons {
+        margin-top: 30px;
+        display: flex;
+        gap: 15px;
+      }
+
+      .nav-buttons button {
+        padding: 12px 22px;
+        background: none;
+        border: 2px solid var(--gold);
+        border-radius: var(--radius);
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.3s ease;
+      }
+
+      .nav-buttons button:hover {
+        background: var(--gold);
+        color: #fff;
+        transform: translateY(-2px);
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 850px) {
+        .product-page {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        .product-img {
+          width: 60%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-wrap">
+        <div class="logo">LUMIÈRE</div>
+        <div class="nav-links">
+          <a href="#">Home</a>
+          <a href="index.html">Products</a>
+          <a href="collection.html">Collections</a>
+
+          <a href="contact.html">Contact</a>
+        </div>
+        <button class="cta" onclick="openCart()">
+          Cart (<span id="cart-count">0</span>)
+        </button>
+      </div>
+    </nav>
+
+    <div class="product-page">
+      <!-- PRODUCT IMAGE -->
+      <img src="images/bg3.jpg" class="product-img" id="productImage" />
+
+      <!-- PRODUCT INFO -->
+      <div class="product-info">
+        <h1 id="productName">Luxury SPF 50 Sunscreen</h1>
+
+        <p id="productDesc">
+          A premium sunscreen that protects and hydrates your skin all day long.
+        </p>
+
+        <div class="price" id="productPrice">₹ 1,299</div>
+
+        <button class="add-to-cart">Add to Cart</button>
+
+        <div class="nav-buttons">
+          <button id="prevProduct">← Previous</button>
+          <button id="nextProduct">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /* ============================
+       5 PRODUCT SLIDES
+  ============================ */
+
+      const products = [
+        {
+          name: "Luxury SPF 50 Sunscreen",
+          desc: "A premium sunscreen that protects and hydrates your skin all day long.",
+          price: "₹ 1,299",
+          img: "images/bg6.jpg",
+        },
+        {
+          name: "Ultra Glow Vitamin C Serum",
+          desc: "Brightens skin tone, reduces dark spots and gives a glowing complexion.",
+          price: "₹ 999",
+          img: "images/bg2.jpg",
+        },
+        {
+          name: "Hydra Boost Face Moisturizer",
+          desc: "Deep hydration formula that keeps your skin soft and plump.",
+          price: "₹ 799",
+          img: "images/bg3.jpg",
+        },
+        {
+          name: "Natural Aloe Vera Gel",
+          desc: "Calms irritated skin, reduces redness and hydrates deeply.",
+          price: "₹ 499",
+          img: "images/bg4.jpg",
+        },
+        {
+          name: "Premium Night Repair Cream",
+          desc: "Repairs skin overnight and restores natural glow.",
+          price: "₹ 1,499",
+          img: "images/bg5.jpg",
+        },
+      ];
+
+      let index = 0;
+
+      function updateProduct() {
+        document.getElementById("productImage").src = products[index].img;
+        document.getElementById("productName").textContent =
+          products[index].name;
+        document.getElementById("productDesc").textContent =
+          products[index].desc;
+        document.getElementById("productPrice").textContent =
+          products[index].price;
+      }
+
+      document.getElementById("nextProduct").onclick = () => {
+        index = (index + 1) % products.length;
+        updateProduct();
+      };
+
+      document.getElementById("prevProduct").onclick = () => {
+        index = (index - 1 + products.length) % products.length;
+        updateProduct();
+      };
+    </script>
+  </body>
+</html>
